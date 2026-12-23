@@ -1,0 +1,698 @@
+{
+  "info": {
+    "_postman_id": "8b0a162c-d72e-42e2-bf31-916f71527a38",
+    "name": "SehatKita — Self-Assessment Telehealth API v2.0",
+    "description": "Koleksi Postman lengkap (Request 01 s.d. 17) sesuai Panduan Uji API Self-Assessment Telehealth.\n\nCara pakai:\n1. Klik nama koleksi -> tab Variables.\n2. Isi kolom Current value untuk: token (dari dosen), nim, nama, kelas.\n3. Simpan (Ctrl+S), lalu jalankan request 01 -> 17 secara berurutan atau klik Run collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://telehealth.informatikaunimus.site/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "nim",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "nama",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "kelas",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "assessment_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clarification_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Cek API (tanpa token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "02. Profil pasien",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/me?nim={{nim}}",
+          "host": ["{{base_url}}"],
+          "path": ["me"],
+          "query": [
+            {
+              "key": "nim",
+              "value": "{{nim}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "03. Daftar formulir",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/forms",
+          "host": ["{{base_url}}"],
+          "path": ["forms"]
+        }
+      }
+    },
+    {
+      "name": "04. Detail formulir keluhan (FRM-KELUHAN)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/forms/FRM-KELUHAN",
+          "host": ["{{base_url}}"],
+          "path": ["forms", "FRM-KELUHAN"]
+        }
+      }
+    },
+    {
+      "name": "04b. Detail formulir GAD-7 (FRM-GAD7)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/forms/FRM-GAD7",
+          "host": ["{{base_url}}"],
+          "path": ["forms", "FRM-GAD7"]
+        }
+      }
+    },
+    {
+      "name": "05. Mulai pengisian (buat draf)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "const json = pm.response.json();",
+              "const id = (json.data && json.data.id) || json.id;",
+              "if (id) {",
+              "    pm.collectionVariables.set('assessment_id', id);",
+              "    console.log('Saved assessment_id:', id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"form_id\": \"FRM-KELUHAN\",\n  \"persetujuan\": true,\n  \"mahasiswa\": {\n    \"nim\": \"{{nim}}\",\n    \"nama\": \"{{nama}}\",\n    \"kelas\": \"{{kelas}}\"\n  },\n  \"answers\": {\n    \"sumber_pengisi\": \"pasien\",\n    \"ada_keluhan\": \"ya\",\n    \"keluhan_utama\": \"Sulit tidur\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/assessments",
+          "host": ["{{base_url}}"],
+          "path": ["assessments"]
+        }
+      }
+    },
+    {
+      "name": "06. Kirim saat belum lengkap (harus 422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 422 Unprocessable Entity', function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{base_url}}/assessments/{{assessment_id}}/submit",
+          "host": ["{{base_url}}"],
+          "path": ["assessments", "{{assessment_id}}", "submit"]
+        }
+      }
+    },
+    {
+      "name": "07. Simpan draf (PATCH)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"answers\": {\n    \"waktu_mulai\": \"2_7_hari\",\n    \"frekuensi\": 4,\n    \"jumlah_hari\": 4,\n    \"mengganggu_aktivitas\": \"tidak\",\n    \"riwayat_penyakit\": [\"tidak_ada\"],\n    \"alergi\": \"tidak\",\n    \"tujuan_konsultasi\": \"keluhan_baru\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/assessments/{{assessment_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["assessments", "{{assessment_id}}"]
+        }
+      }
+    },
+    {
+      "name": "08. Periksa sebelum kirim (validate)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Validasi menghasilkan valid: true', function () {",
+              "    const json = pm.response.json();",
+              "    const valid = json.data ? json.data.valid : json.valid;",
+              "    pm.expect(valid).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nim\": \"{{nim}}\",\n  \"answers\": {\n    \"sumber_pengisi\": \"pasien\",\n    \"ada_keluhan\": \"ya\",\n    \"keluhan_utama\": \"Sulit tidur\",\n    \"waktu_mulai\": \"2_7_hari\",\n    \"frekuensi\": 4,\n    \"jumlah_hari\": 4,\n    \"mengganggu_aktivitas\": \"tidak\",\n    \"riwayat_penyakit\": [\"tidak_ada\"],\n    \"alergi\": \"tidak\",\n    \"tujuan_konsultasi\": \"keluhan_baru\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/forms/FRM-KELUHAN/validate",
+          "host": ["{{base_url}}"],
+          "path": ["forms", "FRM-KELUHAN", "validate"]
+        }
+      }
+    },
+    {
+      "name": "09. Kirim formulir",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{base_url}}/assessments/{{assessment_id}}/submit",
+          "host": ["{{base_url}}"],
+          "path": ["assessments", "{{assessment_id}}", "submit"]
+        }
+      }
+    },
+    {
+      "name": "10. Ubah setelah dikirim (harus 409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 409 Conflict', function () {",
+              "    pm.response.to.have.status(409);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"answers\": {\n    \"keluhan_utama\": \"Ubah setelah kirim\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/assessments/{{assessment_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["assessments", "{{assessment_id}}"]
+        }
+      }
+    },
+    {
+      "name": "11. Riwayat (filter NIM)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/assessments?nim={{nim}}",
+          "host": ["{{base_url}}"],
+          "path": ["assessments"],
+          "query": [
+            {
+              "key": "nim",
+              "value": "{{nim}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "12. Detail laporan",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/assessments/{{assessment_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["assessments", "{{assessment_id}}"]
+        }
+      }
+    },
+    {
+      "name": "13. Hasil assessment",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/assessments/{{assessment_id}}/hasil",
+          "host": ["{{base_url}}"],
+          "path": ["assessments", "{{assessment_id}}", "hasil"]
+        }
+      }
+    },
+    {
+      "name": "14. Tracking status (auto-capture clarification_id)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const json = pm.response.json();",
+              "const data = json.data || json;",
+              "const list = data.klarifikasi || data.clarifications || [];",
+              "if (Array.isArray(list) && list.length > 0) {",
+              "    const pending = list.find(c => !c.jawaban && c.status !== 'dijawab') || list[0];",
+              "    if (pending && pending.id) {",
+              "        pm.collectionVariables.set('clarification_id', pending.id);",
+              "        console.log('Saved clarification_id:', pending.id);",
+              "    }",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/assessments/{{assessment_id}}/status",
+          "host": ["{{base_url}}"],
+          "path": ["assessments", "{{assessment_id}}", "status"]
+        }
+      }
+    },
+    {
+      "name": "15. Jawab klarifikasi (setelah dosen meminta klarifikasi)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK (atau 404 jika dosen belum meminta klarifikasi)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 404]);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jawaban\": \"Saya mengalami sulit mulai tidur sejak 3 hari terakhir.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/assessments/{{assessment_id}}/clarifications/{{clarification_id}}/reply",
+          "host": ["{{base_url}}"],
+          "path": ["assessments", "{{assessment_id}}", "clarifications", "{{clarification_id}}", "reply"]
+        }
+      }
+    },
+    {
+      "name": "16. GAD-7 kirim langsung (bonus)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "Pastikan ID pertanyaan pada object answers sesuai hasil request 04b (GET /forms/FRM-GAD7).",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"form_id\": \"FRM-GAD7\",\n  \"persetujuan\": true,\n  \"kirim\": true,\n  \"mahasiswa\": {\n    \"nim\": \"{{nim}}\",\n    \"nama\": \"{{nama}}\",\n    \"kelas\": \"{{kelas}}\"\n  },\n  \"answers\": {\n    \"gad_1\": 1,\n    \"gad_2\": 1,\n    \"gad_3\": 2,\n    \"gad_4\": 1,\n    \"gad_5\": 0,\n    \"gad_6\": 1,\n    \"gad_7\": 1\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/assessments",
+          "host": ["{{base_url}}"],
+          "path": ["assessments"]
+        }
+      }
+    },
+    {
+      "name": "17. Status UTS",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/uts/{{nim}}",
+          "host": ["{{base_url}}"],
+          "path": ["uts", "{{nim}}"]
+        }
+      }
+    }
+  ]
+}
